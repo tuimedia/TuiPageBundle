@@ -106,13 +106,13 @@ class PageSchema
         $resolvedBlock = new \stdClass();
         $defaultLang = $data->pageData->defaultLanguage;
 
-        foreach ($data->pageData->content->blocks->$id as $prop => $value) {
-            $resolvedBlock->$prop = $value;
+        foreach ($data->pageData->content->blocks->{$id} as $prop => $value) {
+            $resolvedBlock->{$prop} = $value;
         }
 
-        if (isset($data->pageData->content->langData->$defaultLang->$id)) {
-            foreach ($data->pageData->content->langData->$defaultLang->$id as $prop => $value) {
-                $resolvedBlock->$prop = $value;
+        if (isset($data->pageData->content->langData->{$defaultLang}->{$id})) {
+            foreach ($data->pageData->content->langData->{$defaultLang}->{$id} as $prop => $value) {
+                $resolvedBlock->{$prop} = $value;
             }
         }
 
@@ -121,14 +121,14 @@ class PageSchema
         }
 
         if (
-            !isset($data->pageData->content->langData->$language)
-            || !isset($data->pageData->content->langData->$language->$id)
+            !isset($data->pageData->content->langData->{$language})
+            || !isset($data->pageData->content->langData->{$language}->{$id})
         ) {
             return $resolvedBlock;
         }
 
-        foreach ($data->pageData->content->langData->$language->$id as $prop => $value) {
-            $resolvedBlock->$prop = $value;
+        foreach ($data->pageData->content->langData->{$language}->{$id} as $prop => $value) {
+            $resolvedBlock->{$prop} = $value;
         }
 
         return $resolvedBlock;
@@ -201,9 +201,9 @@ class PageSchema
 
         foreach ((array) $schema as $prop => $value) {
             if (is_object($value) && isset($value->{'$ref'})) {
-                $schema->$prop = $this->resolvePointer($rootSchema, (string) $value->{'$ref'});
+                $schema->{$prop} = $this->resolvePointer($rootSchema, (string) $value->{'$ref'});
             } elseif (is_object($value)) {
-                $schema->$prop = $this->deepResolveSchema($value, $rootSchema);
+                $schema->{$prop} = $this->deepResolveSchema($value, $rootSchema);
             }
         }
 
@@ -223,7 +223,7 @@ class PageSchema
         foreach (array_filter(explode('/', substr($ref, 1)), static fn (string $part): bool => $part !== '') as $part) {
             $part = strtr(rawurldecode($part), ['~1' => '/', '~0' => '~']);
             if (is_object($value) && property_exists($value, $part)) {
-                $value = $value->$part;
+                $value = $value->{$part};
             } elseif (is_array($value) && array_key_exists($part, $value)) {
                 $value = $value[$part];
             } else {
