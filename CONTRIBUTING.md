@@ -78,9 +78,13 @@ Fixtures are in `tests/fixtures`. `extended-page.json` is a real
 page with its text swapped for lorem ipsum, and `extended-page.response.json` is what
 0.11.5 returned for it, so the API output can be checked byte for byte.
 
-CI (`.github/workflows/tests.yml`) runs the suite across PHP 8.3 to 8.5, Symfony 6.4, 7.4
+CI (`.github/workflows/tests.yml`) runs the suite across PHP 8.3 to 8.6, Symfony 6.4, 7.4
 and 8, Doctrine ORM 2 and 3, DBAL 3 and 4, SQLite, PostgreSQL, MySQL and MariaDB, and with
-every direct dependency at its lowest allowed version.
+every direct dependency at its lowest allowed version. It also runs every Thursday, because
+there's no lock file and a dependency release can break things without anyone pushing.
+
+Rector is pinned to an exact version, as new releases often add rules that flag existing
+code. Dependabot opens PRs for new versions, so apply any new suggestions there.
 
 ## Before you push
 

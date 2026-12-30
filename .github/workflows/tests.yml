@@ -4,6 +4,9 @@ on:
   push:
     branches: [master]
   pull_request:
+  # There's no lock file, so a dependency release can break the build without a push
+  schedule:
+    - cron: '23 5 * * 4'
   workflow_dispatch:
 
 concurrency:
@@ -54,11 +57,14 @@ jobs:
           - { php: '8.5', symfony: '6.4.*', orm: '^2.20', dbal: '^3.8', db: sqlite }
           - { php: '8.5', symfony: '7.4.*', orm: '^3.3', dbal: '^3.8', db: sqlite }
           - { php: '8.5', symfony: '8.*', orm: '^3.3', dbal: '^4.0', db: sqlite }
+          - { php: '8.6', symfony: '6.4.*', orm: '^2.20', dbal: '^3.8', db: sqlite }
+          - { php: '8.6', symfony: '7.4.*', orm: '^3.3', dbal: '^3.8', db: sqlite }
+          - { php: '8.6', symfony: '8.*', orm: '^3.3', dbal: '^4.0', db: sqlite }
 
           # Database servers, on both DBAL majors
-          - { php: '8.5', symfony: '8.*', orm: '^3.3', dbal: '^4.0', db: postgres }
-          - { php: '8.5', symfony: '8.*', orm: '^3.3', dbal: '^4.0', db: mysql }
-          - { php: '8.5', symfony: '8.*', orm: '^3.3', dbal: '^4.0', db: mariadb }
+          - { php: '8.6', symfony: '8.*', orm: '^3.3', dbal: '^4.0', db: postgres }
+          - { php: '8.6', symfony: '8.*', orm: '^3.3', dbal: '^4.0', db: mysql }
+          - { php: '8.6', symfony: '8.*', orm: '^3.3', dbal: '^4.0', db: mariadb }
           - { php: '8.4', symfony: '6.4.*', orm: '^2.20', dbal: '^3.8', db: postgres }
           - { php: '8.4', symfony: '6.4.*', orm: '^2.20', dbal: '^3.8', db: mysql }
           - { php: '8.4', symfony: '6.4.*', orm: '^2.20', dbal: '^3.8', db: mariadb }
