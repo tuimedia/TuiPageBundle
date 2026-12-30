@@ -23,6 +23,9 @@ class ContainerDeprecationsTest extends FunctionalTestCase
         // Doctrine's proxies on Symfony 7.3+ when native lazy objects aren't available (PHP < 8.4 or ORM < 3.4)
         'The "Symfony\Component\VarExporter\LazyGhostTrait" trait is deprecated',
         'Using ProxyHelper::generateLazyGhost() is deprecated',
+        // Calls spl_object_hash(), deprecated in PHP 8.6. ORM 2 needs doctrine/persistence 3, which still uses it.
+        // Matched by path so the same call anywhere else still fails.
+        '/doctrine/persistence/src/Mapping/Driver/MappingDriverChain.php:',
     ];
 
     /**

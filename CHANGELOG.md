@@ -1,5 +1,11 @@
 # Changes
 
+## Unreleased
+
+### CHANGED
+
+- Tested on PHP 8.6. On Doctrine ORM 2, PHP 8.6 reports a deprecated `spl_object_hash()` call in `doctrine/persistence` 3. It's harmless, and doesn't come from this bundle.
+
 ## 0.12.1
 
 ### CHANGED
