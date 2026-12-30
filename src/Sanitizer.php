@@ -44,21 +44,21 @@ class Sanitizer
             $blockSchema = $this->pageSchema->getSchemaForBlock($block);
 
             // Main block definition
-            $data->pageData->content->blocks->$blockId = $this->cleanBySchemaRecursive($block, $blockSchema);
+            $data->pageData->content->blocks->{$blockId} = $this->cleanBySchemaRecursive($block, $blockSchema);
 
             // Sanitize any language overrides
             foreach ($data->pageData->content->langData as $langData) {
                 // Allow missing langData
-                if (!isset($langData->$blockId)) {
+                if (!isset($langData->{$blockId})) {
                     continue;
                 }
 
                 // Special case: php serializes empty langdata object as array
-                if (is_array($langData->$blockId) && !count($langData->$blockId)) {
+                if (is_array($langData->{$blockId}) && !count($langData->{$blockId})) {
                     continue;
                 }
 
-                $langData->$blockId = $this->cleanBySchemaRecursive($langData->$blockId, $blockSchema);
+                $langData->{$blockId} = $this->cleanBySchemaRecursive($langData->{$blockId}, $blockSchema);
             }
         }
 
@@ -115,7 +115,7 @@ class Sanitizer
             }
 
             if ($dataIsObject && is_string($value)) {
-                $data->$prop = $this->stringClean($value);
+                $data->{$prop} = $this->stringClean($value);
                 continue;
             }
 
@@ -124,7 +124,7 @@ class Sanitizer
                     $data[$prop] = $this->stringCleanRecursive($value);
                     continue;
                 }
-                $data->$prop = $this->stringCleanRecursive($value);
+                $data->{$prop} = $this->stringCleanRecursive($value);
             }
         }
 
@@ -161,7 +161,7 @@ class Sanitizer
                 continue;
             }
 
-            $data->$prop = $this->cleanValue($value, $propSchema);
+            $data->{$prop} = $this->cleanValue($value, $propSchema);
         }
 
         return $data;
